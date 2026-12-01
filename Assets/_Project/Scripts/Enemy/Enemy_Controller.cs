@@ -4,7 +4,7 @@ using UnityEngine;
 public class Enemy_Controller : MonoBehaviour, IDamageable
 {
     [SerializeField] private Enemy_Shot enemy_shoter;
-
+    [SerializeField] private HitFlash hitFlash;
     protected Camera mainCamera;
 
     //체력
@@ -17,6 +17,7 @@ public class Enemy_Controller : MonoBehaviour, IDamageable
         attack_Timing = 3;
         //enemy_shot.cs 초기화
         enemy_shoter.GetComponent<Enemy_Shot>();
+        hitFlash.GetComponent<HitFlash>();
         StartCoroutine(attack_Routine());
     }
     private IEnumerator attack_Routine()
@@ -47,6 +48,10 @@ public class Enemy_Controller : MonoBehaviour, IDamageable
         {
             Destroy(gameObject);
         }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        hitFlash.PlayHitFlash();
     }
     // 화면 밖으로 나가면 사라지게 만듬
     // 이 경우도 점수 증가 하지 않음

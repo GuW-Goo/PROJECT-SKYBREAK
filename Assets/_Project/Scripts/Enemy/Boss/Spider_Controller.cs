@@ -10,8 +10,11 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
     // ÃÑ Ã¼·Â
     [SerializeField] private float hp;
 
+    [SerializeField] private HitFlash hitFlash;
+
     void Start()
     {
+        hitFlash = GetComponent<HitFlash>();
         hp = 20000;
     }
     public void TakeDamage(int damage)
@@ -26,4 +29,9 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
         animator.SetBool("IsDead", true);
         StopAttack();
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        hitFlash.PlayHitFlash();
+    }
+
 }

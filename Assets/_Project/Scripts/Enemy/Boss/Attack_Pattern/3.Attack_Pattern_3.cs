@@ -19,5 +19,6 @@ public class Attack_Pattern_3 : Attack_Pattern
             yield return new WaitForSeconds(0.2f);
         }
         StopCoroutine(Attack_Routine());
+        controller.Attack_Cool_Time();
     }
 }

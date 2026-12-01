@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using UnityEngine;
 
 public class Spider_Attack_Controller : MonoBehaviour
@@ -26,14 +27,21 @@ public class Spider_Attack_Controller : MonoBehaviour
     // 상속받은 cs리스트
     private Attack_Pattern[] attack_PatternList;
 
+    // 현재 공격중인지 판단
+    private bool isAttacking = false;
+
     void Start()
     {
         // Components로 상속받은 모든 놈들 불러오기
         attack_PatternList = GetComponents<Attack_Pattern>();
 
-        // 쿨타임 배열 초기화
+        //// 쿨타임 배열 초기화
         next_AttackTime = new float[attack_PatternList.Length];
-
+        // 패턴별 최초 쿨타임 적용
+        for (int i = 0; i < attack_PatternList.Length; i++)
+        {
+            next_AttackTime[i] = Time.time + pattern_CoolTime[i];
+        }
         // Attack_Pattern에 Controller패치하기
         foreach (Attack_Pattern pattern in attack_PatternList)
         {
@@ -48,13 +56,15 @@ public class Spider_Attack_Controller : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(5);
+            yield return new WaitForSeconds(1);
             Pattern_Select();
         }
     }
     // 시간마다 패턴 선택
     public void Pattern_Select()
     {
+        if (isAttacking)
+            return;
         //일단 현재 사용가능 패턴 초기화
         available_PatternList.Clear();
 
@@ -71,7 +81,6 @@ public class Spider_Attack_Controller : MonoBehaviour
         // 사용 가능한 패턴이 없는 경우
         if (available_PatternList.Count == 0)
         {
-            Debug.Log("사용 가능한 패턴 없음");
             return;
         }
 
@@ -81,7 +90,7 @@ public class Spider_Attack_Controller : MonoBehaviour
         );
 
         int selectedIndex = available_PatternList[randomIndex];
-
+        isAttacking = true;
         // 패턴 실행
         attack_PatternList[selectedIndex].Attack();
 
@@ -102,11 +111,15 @@ public class Spider_Attack_Controller : MonoBehaviour
     }
     public Transform GetBShoter(int index)
     {
-        return SShoter[index];
+        return BShoter[index];
     }
     // 죽었을때 공격패턴 정지
     public void StopAttack()
     {
         StopCoroutine(attack_Routine());
+    }
+    public void Attack_Cool_Time()
+    {
+        isAttacking = false;
     }
 }

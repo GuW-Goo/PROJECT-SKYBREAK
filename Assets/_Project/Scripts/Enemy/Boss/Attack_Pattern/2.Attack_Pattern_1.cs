@@ -8,5 +8,6 @@ public class Attack_Pattern_1 : Attack_Pattern
         Debug.Log("1");
         Instantiate(controller.GetBullet(0), controller.GetSShoter(0).position, Quaternion.identity);
         Instantiate(controller.GetBullet(0), controller.GetSShoter(1).position, Quaternion.identity);
+        controller.Attack_Cool_Time();
     }
 }
