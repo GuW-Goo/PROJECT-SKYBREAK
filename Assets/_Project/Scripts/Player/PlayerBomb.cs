@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerBomb : MonoBehaviour
@@ -10,6 +11,8 @@ public class PlayerBomb : MonoBehaviour
 
     public int MaxBomb => maxBomb;
     public int CurrentBomb => currentBomb;
+
+    public event Action<int> OnUsedBomb;
     
     private void Awake()
     {
@@ -26,6 +29,7 @@ public class PlayerBomb : MonoBehaviour
         }
 
         currentBomb--;
+        OnUsedBomb?.Invoke(currentBomb);
 
         // 모든 적 탄막 제거
         GameObject[] bullets = GameObject.FindGameObjectsWithTag("Enemy_Bullet");

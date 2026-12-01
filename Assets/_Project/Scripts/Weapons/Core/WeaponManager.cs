@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class WeaponManager : MonoBehaviour
@@ -13,6 +14,8 @@ public class WeaponManager : MonoBehaviour
     private WeaponDataSO currentWeaponData;
 
     public WeaponType CurrentWeaponType => currentWeaponData.Type;
+
+    public event Action OnWeaponInfoChanged;
 
     public void OnFirePressed()
     {
@@ -81,6 +84,7 @@ public class WeaponManager : MonoBehaviour
 
         currentWeaponData = data;
         RefreshWeaponStats();
+        OnWeaponInfoChanged?.Invoke();
     }
 
     public void LevelUpWeapon(WeaponType weaponType)
@@ -124,6 +128,8 @@ public class WeaponManager : MonoBehaviour
 
         currentWeapon?.SetLevel(level);
         RefreshWeaponStats();
+
+        OnWeaponInfoChanged?.Invoke();
     }
 
     // 무기 수치 변경 이벤트 발생시
