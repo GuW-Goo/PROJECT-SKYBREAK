@@ -1,7 +1,9 @@
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
+using System;
 using UnityEngine;
+
 
 public class Enemy_Spawner : MonoBehaviour
 {
@@ -15,6 +17,11 @@ public class Enemy_Spawner : MonoBehaviour
     private float spawn_Count;
     // 적 패턴 조절하기위한 변수
     private int upgrade;
+
+    // 이벤트 할당
+    public event Action OnDied;
+    public event Action OnEnemyDied;
+
     //초기화
     void Start()
     {
@@ -53,14 +60,20 @@ public class Enemy_Spawner : MonoBehaviour
             SpawnEnemy();
         }
     }
-    
+    private void SubscribeEnemy(Enemy_Controller enemy)
+    {
+        enemy.OnDied += () => OnEnemyDied?.Invoke();
+    }
     //적 생성
     private void SpawnEnemy()
     {
         //생성
-        GameObject spawnedEnemy = Instantiate(enemy_List[Random.Range(0,upgrade)]);
+        GameObject spawnedEnemy = Instantiate(enemy_List[UnityEngine.Random.Range(0,upgrade)]);
         //생성한 적들의 패턴 선택
         Enemy_Pattern_Controller patternController = spawnedEnemy.GetComponent<Enemy_Pattern_Controller>();
-        patternController.selectPattern(Random.Range(0,upgrade));
+        patternController.selectPattern(UnityEngine.Random.Range(0,upgrade));
+        Enemy_Controller enemyController = spawnedEnemy.GetComponent<Enemy_Controller>();
+        SubscribeEnemy(enemyController);
+
     }
 }

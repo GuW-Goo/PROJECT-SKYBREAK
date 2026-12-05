@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -11,6 +12,9 @@ public class Enemy_Controller : MonoBehaviour, IDamageable
     public int hp = 30;
     //발사 딜레이 시간
     float attack_Timing;
+
+    public event Action OnDied;
+
     void Start()
     {
         //일단 3초 간격 발사하도록 설정
@@ -37,8 +41,9 @@ public class Enemy_Controller : MonoBehaviour, IDamageable
     // 체력이 전부 달았을때 사라짐
     public void Dead()
     {
-        //점수증가 시켜야함
-        GameObject.Destroy(gameObject);
+        OnDied?.Invoke();
+        Destroy(gameObject);
+
     }
     // 플레이어 접촉했을때 터지게 만듬
     // 접촉해서 사라졌을 경우 점수 증가하지 않음

@@ -49,7 +49,6 @@ public class HitFlash : MonoBehaviour, IHitFlashReceiver
                 AddRenderer(renderer);
         }
 
-        Debug.Log($"[HitFlash] 등록된 Material 수: {rendererDataList.Count}");
     }
 
     // Material 정보 저장
@@ -80,7 +79,6 @@ public class HitFlash : MonoBehaviour, IHitFlashReceiver
             }
             else
             {
-                Debug.LogWarning($"[HitFlash] 색상 속성 없음: {mat.name}");
                 continue;
             }
 

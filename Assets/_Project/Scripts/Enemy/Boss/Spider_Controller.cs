@@ -2,7 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
-
+using System;
 public class Spider_Controller : Spider_Attack_Controller, IDamageable
 {
     // Animator 변수 컨트롤하기 위해 필요
@@ -12,6 +12,7 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
 
     [SerializeField] private HitFlash hitFlash;
 
+    public event Action OnDied;
     void Start()
     {
         hitFlash = GetComponent<HitFlash>();
@@ -21,13 +22,15 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
     {
         hp -= damage;
         if (hp <= 0)
-            Dead();
+            Die();
     }
 
-    private void Dead()
+    private void Die()
     {
         animator.SetBool("IsDead", true);
         StopAttack();
+        OnDied?.Invoke();
+
     }
     private void OnTriggerEnter(Collider other)
     {

@@ -6,7 +6,6 @@ public class Attack_Pattern_3 : Attack_Pattern
     // 양쪽으로 산탄 3번씩 발사
     public override void Attack()
     {
-        Debug.Log("3");
         StartCoroutine(Attack_Routine());
     }
 

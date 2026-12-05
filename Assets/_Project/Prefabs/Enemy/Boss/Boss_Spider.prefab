@@ -276,7 +276,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashDuration: 0.15
   flashCount: 2
-  flashIntensity: 5
 --- !u!1 &3399653030542934501
 GameObject:
   m_ObjectHideFlags: 0
