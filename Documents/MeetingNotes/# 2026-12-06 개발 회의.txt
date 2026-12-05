@@ -1,0 +1,40 @@
+# 2026-12-06 개발 회의
+
+## 1. 회의 목적
+Enemy 사망 이벤트와 Score 시스템 간 연동 방식 및 이벤트 전달 구조 논의
+
+## 2. 논의 내용
+
+### Enemy 사망 이벤트
+- 적 처치 시 점수 처리를 위해 Enemy의 사망 이벤트 필요
+- Enemy 사망 시 `OnDied` 이벤트(`event Action`)를 발생시키는 방식으로 결정
+- ScoreManager가 개별 Enemy의 이벤트를 직접 구독하는 방식과 EnemySpawner를 통해 전달받는 방식 비교
+
+### 이벤트 전달 구조
+- ScoreManager가 개별 Enemy의 내부 구조에 의존하지 않도록 EnemySpawner를 이벤트 중계 지점으로 활용
+- EnemySpawner가 생성한 각 Enemy의 `OnDied` 이벤트를 구독
+- Enemy 사망 이벤트 발생 시 EnemySpawner 자체 이벤트를 발생시켜 ScoreManager에 전달
+- ScoreManager는 EnemySpawner의 이벤트만 구독하여 점수 처리
+
+### 시스템 간 역할 분담
+- Enemy: 사망 시 `OnDied` 이벤트 발생
+- EnemySpawner: Enemy 사망 이벤트 구독 및 외부 전달
+- ScoreManager: 사망 이벤트를 전달받아 점수 처리
+- Enemy와 ScoreManager 사이의 직접적인 참조 관계를 만들지 않는 방향으로 설계
+
+## 3. 현재까지의 결정 사항
+- Enemy 사망 이벤트 이름: `OnDied`
+- 이벤트 형식: `event Action`
+- 이벤트 전달 흐름: `Enemy → EnemySpawner → ScoreManager`
+- ScoreManager는 개별 Enemy를 직접 참조하지 않고 EnemySpawner를 통해 사망 이벤트를 전달받음
+
+## 4. 미확정 사항
+- 적 재사용 시 이벤트 중복 구독 및 해제 처리 방식
+- 사망 이벤트 중복 발생 방지
+
+## 5. 다음 할 일
+- [ ] Enemy 사망 시 `OnDied` 이벤트 발생 구현
+- [ ] EnemySpawner에서 생성한 Enemy의 사망 이벤트 구독
+- [ ] EnemySpawner에서 `OnEnemyDied` 이벤트 중계
+- [ ] ScoreManager 구현 및 EnemySpawner 이벤트 구독
+- [ ] 적 처치 시 점수 정상 반영 테스트
