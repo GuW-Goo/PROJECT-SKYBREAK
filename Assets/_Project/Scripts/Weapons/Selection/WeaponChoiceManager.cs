@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.Rendering.DebugUI;
 
 public class WeaponChoiceManager : MonoBehaviour
 {
@@ -140,7 +141,7 @@ public class WeaponChoiceManager : MonoBehaviour
                 choice.WeaponData.WeaponName,
                 levelText,
                 choice.StatData.StatName,
-                $"+{choice.StatData.IncreaseValue:0.##}"
+                $"{choice.StatData.IncreaseValue:+0.##;-0.##;0}"
             );
         }
     }

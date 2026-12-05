@@ -13,6 +13,7 @@ public class WeaponManager : MonoBehaviour
     private BaseWeapon currentWeapon;
     private WeaponDataSO currentWeaponData;
 
+    public WeaponDataSO CurrentWeaponData => currentWeaponData;
     public WeaponType CurrentWeaponType => currentWeaponData.Type;
 
     public event Action OnWeaponInfoChanged;
@@ -153,7 +154,7 @@ public class WeaponManager : MonoBehaviour
         stats.AttackPower = currentWeaponData.AttackPower
             + (int)playerStats.CheckStat(StatType.AttackPower, WeaponType.None);
         stats.FireInterval = currentWeaponData.FireInterval
-            - playerStats.CheckStat(StatType.FireInterval, WeaponType.None);
+            + playerStats.CheckStat(StatType.FireInterval, WeaponType.None);
         stats.ProjectileSpeed = currentWeaponData.ProjectileSpeed
             + playerStats.CheckStat(StatType.ProjectileSpeed, WeaponType.None);
 
@@ -168,7 +169,7 @@ public class WeaponManager : MonoBehaviour
         {
             stats.ChargeSpeed = currentWeaponData.GetMaxChargeTime(
                 runtimeData.GetWeaponLevel(currentWeaponData.Type))
-                - playerStats.CheckStat(StatType.ChargeSpeed, currentWeaponData.Type
+                + playerStats.CheckStat(StatType.ChargeSpeed, currentWeaponData.Type
             );
             stats.ExplodeRange = currentWeaponData.GetSplashRadius(
                 runtimeData.GetWeaponLevel(currentWeaponData.Type))

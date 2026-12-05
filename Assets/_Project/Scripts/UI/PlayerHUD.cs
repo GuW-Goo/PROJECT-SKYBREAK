@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Data;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,13 +28,26 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private TMP_Text weaponNameText;
     [SerializeField] private TMP_Text weaponLevelText;
 
+    [Header("Stats")]
+    [SerializeField] private Transform commonStatParent;
+    [SerializeField] private Transform weaponStatParent;
+    [SerializeField] private GameObject statTextPrefab;
+
     [Header("Player Components")]
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerBomb playerBomb;
     [SerializeField] private WeaponManager weaponManager;
+    [SerializeField] private PlayerStats playerStats;
+
+    [Header("Stat Data")]
+    [SerializeField] private StatDataSO[] commonStatData;
+    [SerializeField] private StatDataSO[] weaponStatData;
 
     private Image[] hpIcons;
     private Image[] bombIcons;
+
+    private List<TMP_Text> commonStatTexts = new List<TMP_Text>();
+    private List<TMP_Text> weaponStatTexts = new List<TMP_Text>();
 
     private int maxHealth;
     private int maxBomb;
@@ -41,10 +56,6 @@ public class PlayerHUD : MonoBehaviour
     {
         maxHealth = playerHealth.MaxHealth;
         maxBomb = playerBomb.MaxBomb;
-
-        playerHealth.OnPlayerHit += UpdateHpUI;
-        playerBomb.OnUsedBomb += UpdateBombUI;
-        weaponManager.OnWeaponInfoChanged += UpdateWeaponUI;
 
         CreateHPIcons();
         CreateBombUI();
@@ -56,11 +67,20 @@ public class PlayerHUD : MonoBehaviour
         UpdatePlayTimeUI();
     }
 
+    private void OnEnable()
+    {
+        playerHealth.OnPlayerHit += UpdateHpUI;
+        playerBomb.OnUsedBomb += UpdateBombUI;
+        weaponManager.OnWeaponInfoChanged += UpdateWeaponUI;
+        playerStats.OnStatsChanged += UpdateStatsUI;
+    }
+
     private void OnDisable()
     {
         playerHealth.OnPlayerHit -= UpdateHpUI;
         playerBomb.OnUsedBomb -= UpdateBombUI;
         weaponManager.OnWeaponInfoChanged -= UpdateWeaponUI;
+        playerStats.OnStatsChanged -= UpdateStatsUI;
     }
 
     private void CreateHPIcons()
@@ -113,6 +133,8 @@ public class PlayerHUD : MonoBehaviour
 
         weaponNameText.text = currentWeapon.ToString();
         weaponLevelText.text = $"Lv. {weaponManager.GetWeaponLevel(currentWeapon)}";
+
+        UpdateStatsUI();
     }
 
     private void UpdatePlayTimeUI()
@@ -128,5 +150,61 @@ public class PlayerHUD : MonoBehaviour
     private void UpdateScoreUI(int score)
     {
         scoreText.text = score.ToString("D8");
+    }
+
+    private void CreateStatText(
+        Transform parent,
+        List<TMP_Text> textList,
+        string statName,
+        float value)
+    {
+        GameObject obj = Instantiate(statTextPrefab, parent);
+        
+        TMP_Text text = obj.GetComponent<TMP_Text>();
+        text.text = $"{statName} {value:+0.##;-0.##;0}";
+
+        textList.Add(text);
+    }
+
+    private void CreateCommonStats()
+    {
+        foreach(StatDataSO data in commonStatData)
+        {
+            float value = playerStats.CheckStat(data.StatType, WeaponType.None);
+            CreateStatText(commonStatParent, commonStatTexts, data.StatName, value);
+        }
+    }
+
+    private void CreateWeaponStats()
+    {
+        WeaponType currentWeapon = weaponManager.CurrentWeaponType;
+
+        foreach(StatDataSO data in weaponStatData)
+        {
+            if (System.Array.IndexOf(data.TargetWeapons, currentWeapon) < 0)
+                continue;
+
+            float value = playerStats.CheckStat(data.StatType, currentWeapon);
+
+            CreateStatText(weaponStatParent, weaponStatTexts, data.StatName, value);
+        }
+    }
+
+    private void UpdateStatsUI()
+    {
+        Debug.Log("UpdateStatsUI ½ÇÇà");
+        ClearStatsUI();
+
+        CreateCommonStats();
+        CreateWeaponStats();
+    }
+
+    private void ClearStatsUI()
+    {
+        foreach (Transform child in commonStatParent)
+            Destroy(child.gameObject);
+
+        foreach (Transform child in weaponStatParent)
+            Destroy(child.gameObject);
     }
 }
