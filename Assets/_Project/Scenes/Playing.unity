@@ -830,6 +830,7 @@ GameObject:
   - component: {fileID: 225297367}
   - component: {fileID: 225297366}
   - component: {fileID: 225297365}
+  - component: {fileID: 225297368}
   - component: {fileID: 225297364}
   m_Layer: 5
   m_Name: ChoiceButton_2
@@ -960,6 +961,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 225297362}
   m_CullTransparentMesh: 1
+--- !u!114 &225297368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225297362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6239d8bc5075043b3971abe3e49625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPointer
+  controller: {fileID: 590391452}
+  buttonIndex: 0
 --- !u!1 &268491950
 GameObject:
   m_ObjectHideFlags: 0
@@ -5041,6 +5056,7 @@ GameObject:
   - component: {fileID: 1560608869}
   - component: {fileID: 1560608868}
   - component: {fileID: 1560608867}
+  - component: {fileID: 1560608870}
   - component: {fileID: 1560608866}
   m_Layer: 5
   m_Name: ChoiceButton_0
@@ -5171,6 +5187,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1560608864}
   m_CullTransparentMesh: 1
+--- !u!114 &1560608870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560608864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6239d8bc5075043b3971abe3e49625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPointer
+  controller: {fileID: 590391452}
+  buttonIndex: 0
 --- !u!1 &1582438272
 GameObject:
   m_ObjectHideFlags: 0
@@ -6567,6 +6597,7 @@ GameObject:
   - component: {fileID: 2114097009}
   - component: {fileID: 2114097008}
   - component: {fileID: 2114097007}
+  - component: {fileID: 2114097010}
   - component: {fileID: 2114097006}
   m_Layer: 5
   m_Name: ChoiceButton_1
@@ -6697,6 +6728,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2114097004}
   m_CullTransparentMesh: 1
+--- !u!114 &2114097010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114097004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6239d8bc5075043b3971abe3e49625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPointer
+  controller: {fileID: 590391452}
+  buttonIndex: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
