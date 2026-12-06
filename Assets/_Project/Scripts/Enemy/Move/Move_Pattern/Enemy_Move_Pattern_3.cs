@@ -8,7 +8,7 @@ public class Enemy_Move_Pattern_3 : Enemy_Move_Pattern
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        transform.position = new Vector3(60, 0, 110);
+        transform.position = new Vector3(80, 0, 110);
         transform.rotation = Quaternion.Euler(0, -135, 0);
     }
     //추가 할것

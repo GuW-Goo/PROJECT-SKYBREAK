@@ -149,6 +149,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8533514456092941953, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533514456092941953, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
@@ -225,6 +229,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8533514456092941953, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5457582252887184413}
+    - targetCorrespondingSourceObject: {fileID: 8533514456092941953, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5803339121084732886}
   m_SourcePrefab: {fileID: 100100000, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
 --- !u!1 &2211007419710365832 stripped
 GameObject:
@@ -320,6 +327,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Contoller
   enemy_shoter: {fileID: 5403391201810117733}
+  hitFlash: {fileID: 5803339121084732886}
   hp: 30
 --- !u!114 &-1484297880345365706
 MonoBehaviour:
@@ -372,6 +380,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Move_Pattern_3
   speed: {fileID: 11400000, guid: ba1c766733d6488409e7e460372a78bd, type: 2}
+--- !u!114 &5803339121084732886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2211007419710365832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f270348136e22a2478eaff269554fb73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  flashDuration: 0.15
+  flashCount: 2
 --- !u!114 &5403391201810117733 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2467552636998421100, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
