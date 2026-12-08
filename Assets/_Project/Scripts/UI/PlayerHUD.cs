@@ -13,6 +13,7 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private Sprite hpEmptySprite;
 
     [Header("Score")]
+    [SerializeField] private ScoreManager scoreManager;
     [SerializeField] private TMP_Text scoreText;
 
     [Header("Play Time")]
@@ -73,6 +74,7 @@ public class PlayerHUD : MonoBehaviour
         playerBomb.OnUsedBomb += UpdateBombUI;
         weaponManager.OnWeaponInfoChanged += UpdateWeaponUI;
         playerStats.OnStatsChanged += UpdateStatsUI;
+        scoreManager.OnScoreChanged += UpdateScoreUI;
     }
 
     private void OnDisable()
@@ -81,6 +83,7 @@ public class PlayerHUD : MonoBehaviour
         playerBomb.OnUsedBomb -= UpdateBombUI;
         weaponManager.OnWeaponInfoChanged -= UpdateWeaponUI;
         playerStats.OnStatsChanged -= UpdateStatsUI;
+        scoreManager.OnScoreChanged -= UpdateScoreUI;
     }
 
     private void CreateHPIcons()
