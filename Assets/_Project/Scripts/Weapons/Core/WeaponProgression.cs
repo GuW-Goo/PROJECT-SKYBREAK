@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WeaponRuntimeData : MonoBehaviour
+public class WeaponProgression : MonoBehaviour
 {
     [Header("Player Level")]
     [SerializeField] private int maxWeaponLevel = 3;

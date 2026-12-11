@@ -6,7 +6,7 @@ public class WeaponManager : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] Transform firePoint;
     [SerializeField] ProjectilePoolManager projectilePoolManager;
-    [SerializeField] WeaponRuntimeData runtimeData;
+    [SerializeField] WeaponProgression weaponProgression;
     [SerializeField] PlayerStats playerStats;
     [SerializeField] WeaponDataSO defaultWeaponData;
 
@@ -80,31 +80,31 @@ public class WeaponManager : MonoBehaviour
             data,
             firePoint,
             projectilePoolManager,
-            runtimeData.GetWeaponLevel(data.Type)
+            weaponProgression.GetWeaponLevel(data.Type)
         );
 
         currentWeaponData = data;
         RefreshWeaponStats();
 
-        runtimeData.SetAcquired(data.Type);
+        weaponProgression.SetAcquired(data.Type);
         OnWeaponInfoChanged?.Invoke();
     }
 
     public void LevelUpWeapon(WeaponType weaponType)
     {
-        runtimeData.LevelUP(weaponType);
+        weaponProgression.LevelUP(weaponType);
     }
 
     // WeaponType에 따른 level return
     public int GetWeaponLevel(WeaponType weaponType)
     {
-        return runtimeData.GetWeaponLevel(weaponType);
+        return weaponProgression.GetWeaponLevel(weaponType);
     }
 
     // 무기를 장착한 적이 있는지 확인
     public bool IsWeaponAcquired(WeaponType weaponType)
     {
-        return runtimeData.IsAcquired(weaponType);
+        return weaponProgression.IsAcquired(weaponType);
     }
 
     private void Start()
@@ -115,14 +115,14 @@ public class WeaponManager : MonoBehaviour
     // 무기 레벨 및 플레이어 능력치 변경을 감지하기 위한 이벤트 구독
     private void OnEnable()
     {
-        runtimeData.OnWeaponLevelChanged += UpdateWeaponLevel;
+        weaponProgression.OnWeaponLevelChanged += UpdateWeaponLevel;
         playerStats.OnStatsChanged += UpdatePlayerStats;
     }
 
     // 비활성화 시 이벤트 구독 해제
     private void OnDisable()
     {
-        runtimeData.OnWeaponLevelChanged -= UpdateWeaponLevel;
+        weaponProgression.OnWeaponLevelChanged -= UpdateWeaponLevel;
         playerStats.OnStatsChanged -= UpdatePlayerStats;
     }
 
@@ -167,7 +167,7 @@ public class WeaponManager : MonoBehaviour
             + playerStats.CheckStat(StatType.ProjectileSpeed, WeaponType.None);
 
         // 무기별 능력치
-        stats.AdditionalProjectiles = currentWeaponData.GetProjectileCount(runtimeData.GetWeaponLevel(currentWeaponData.Type))
+        stats.AdditionalProjectiles = currentWeaponData.GetProjectileCount(weaponProgression.GetWeaponLevel(currentWeaponData.Type))
             + (int)playerStats.CheckStat(StatType.AdditionalProjectiles, currentWeaponData.Type);
 
         stats.SpreadAngle = currentWeaponData.SpreadAngle
@@ -176,11 +176,11 @@ public class WeaponManager : MonoBehaviour
         if (currentWeaponData.Type == WeaponType.Charge)
         {
             stats.ChargeSpeed = currentWeaponData.GetMaxChargeTime(
-                runtimeData.GetWeaponLevel(currentWeaponData.Type))
+                weaponProgression.GetWeaponLevel(currentWeaponData.Type))
                 + playerStats.CheckStat(StatType.ChargeSpeed, currentWeaponData.Type
             );
             stats.ExplodeRange = currentWeaponData.GetSplashRadius(
-                runtimeData.GetWeaponLevel(currentWeaponData.Type))
+                weaponProgression.GetWeaponLevel(currentWeaponData.Type))
                 + playerStats.CheckStat(StatType.ExplodeRange, currentWeaponData.Type
             );
         }
