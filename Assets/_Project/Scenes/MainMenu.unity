@@ -1010,7 +1010,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonPointer
   controller: {fileID: 1698981090}
-  buttonIndex: 1
+  buttonIndex: 2
 --- !u!114 &1423402357
 MonoBehaviour:
   m_ObjectHideFlags: 0

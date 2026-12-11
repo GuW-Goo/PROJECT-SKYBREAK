@@ -895,7 +895,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d6239d8bc5075043b3971abe3e49625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonPointer
-  controller: {fileID: 0}
+  controller: {fileID: 1229412178}
   buttonIndex: 1
 --- !u!1 &1319737678
 GameObject:
@@ -1210,7 +1210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d6239d8bc5075043b3971abe3e49625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonPointer
-  controller: {fileID: 0}
+  controller: {fileID: 1229412178}
   buttonIndex: 0
 --- !u!1 &1841322230
 GameObject:

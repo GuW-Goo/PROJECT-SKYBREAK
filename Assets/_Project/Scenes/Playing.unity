@@ -974,7 +974,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonPointer
   controller: {fileID: 590391452}
-  buttonIndex: 0
+  buttonIndex: 2
 --- !u!1 &268491950
 GameObject:
   m_ObjectHideFlags: 0
