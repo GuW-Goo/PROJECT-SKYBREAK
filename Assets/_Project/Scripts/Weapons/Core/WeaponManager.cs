@@ -15,6 +15,7 @@ public class WeaponManager : MonoBehaviour
 
     public WeaponDataSO CurrentWeaponData => currentWeaponData;
     public WeaponType CurrentWeaponType => currentWeaponData.Type;
+    public int MaxWeaponLevel => weaponProgression.MaxWeaponLevel;
 
     public event Action OnWeaponInfoChanged;
 

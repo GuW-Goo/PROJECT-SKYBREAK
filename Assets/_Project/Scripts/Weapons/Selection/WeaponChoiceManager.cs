@@ -130,11 +130,25 @@ public class WeaponChoiceManager : MonoBehaviour
 
             if (weaponManager.CurrentWeaponType == choice.WeaponData.Type)
             {
-                levelText = $"lv.{currentLevel} ¡æ lv.{currentLevel + 1}";
+                if (currentLevel >= weaponManager.MaxWeaponLevel)
+                {
+                    levelText = $"lv.{currentLevel} (MAX)";
+                }
+                else
+                {
+                    levelText = $"lv.{currentLevel} ¡æ lv.{currentLevel + 1}";
+                }
             }
             else
             {
-                levelText = $"lv.{currentLevel}";
+                if (currentLevel >= weaponManager.MaxWeaponLevel)
+                {
+                    levelText = $"lv.{currentLevel} (MAX)";
+                }
+                else
+                {
+                    levelText = $"lv.{currentLevel}";
+                }
             }
 
             choiceUIs[i].SetChoiceUI(

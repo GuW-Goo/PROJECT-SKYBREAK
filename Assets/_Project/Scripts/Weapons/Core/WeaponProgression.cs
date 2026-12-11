@@ -7,6 +7,8 @@ public class WeaponProgression : MonoBehaviour
     [Header("Player Level")]
     [SerializeField] private int maxWeaponLevel = 3;
 
+    public int MaxWeaponLevel => maxWeaponLevel;
+
     public event Action<WeaponType, int> OnWeaponLevelChanged;
 
     private Dictionary<WeaponType, int> weaponLevels = new Dictionary<WeaponType, int>();
