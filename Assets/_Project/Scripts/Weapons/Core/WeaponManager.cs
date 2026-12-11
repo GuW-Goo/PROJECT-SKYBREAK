@@ -7,7 +7,7 @@ public class WeaponManager : MonoBehaviour
     [SerializeField] Transform firePoint;
     [SerializeField] ProjectilePoolManager projectilePoolManager;
     [SerializeField] WeaponProgression weaponProgression;
-    [SerializeField] PlayerStats playerStats;
+    [SerializeField] PlayerStatModifiers playerStats;
     [SerializeField] WeaponDataSO defaultWeaponData;
 
     private BaseWeapon currentWeapon;
@@ -157,7 +157,7 @@ public class WeaponManager : MonoBehaviour
         if (currentWeapon == null || currentWeaponData == null)
             return;
 
-        WeaponRuntimeStats stats = new WeaponRuntimeStats();
+        WeaponStatsData stats = new WeaponStatsData();
 
         // 공통 능력치
         stats.AttackPower = currentWeaponData.AttackPower

@@ -6,8 +6,8 @@ public class SpreadWeapon : BaseWeapon
 
     protected override void Fire()
     {
-        int count = runtimeStats.AdditionalProjectiles;
-        float totalAngle = runtimeStats.SpreadAngle;
+        int count = weaponStatsData.AdditionalProjectiles;
+        float totalAngle = weaponStatsData.SpreadAngle;
 
         if(count == 1)
         {

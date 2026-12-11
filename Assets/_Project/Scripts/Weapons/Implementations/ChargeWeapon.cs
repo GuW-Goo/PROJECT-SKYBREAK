@@ -14,7 +14,7 @@ public class ChargeWeapon : BaseWeapon
     private float finalProjectileScale;
     private float currentMaxChargeTime;
 
-    private float MaxChargeTime => Mathf.Max(0.05f, runtimeStats.ChargeSpeed);
+    private float MaxChargeTime => Mathf.Max(0.05f, weaponStatsData.ChargeSpeed);
 
     private void Awake()
     {
@@ -78,7 +78,7 @@ public class ChargeWeapon : BaseWeapon
 
         if (hasReachedMaxCharge)
         {
-            finalDamage = weaponData.MaxChargeAttackPower + runtimeStats.AttackPower;
+            finalDamage = weaponData.MaxChargeAttackPower + weaponStatsData.AttackPower;
             finalProjectileScale = weaponData.MaxProjectileScale;
         }
         else
@@ -103,7 +103,7 @@ public class ChargeWeapon : BaseWeapon
             firePoint.forward,
             finalDamage,
             finalProjectileScale,
-            runtimeStats.ExplodeRange,
+            weaponStatsData.ExplodeRange,
             hasReachedMaxCharge
         );
     }

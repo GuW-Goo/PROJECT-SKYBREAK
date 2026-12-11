@@ -10,7 +10,7 @@ public class WeaponChoiceManager : MonoBehaviour
 
     [Header("Player")]
     [SerializeField] PlayerCollision playerCollision;
-    [SerializeField] PlayerStats playerStats;
+    [SerializeField] PlayerStatModifiers playerStats;
 
     [Header("All SO list")]
     [SerializeField] List<WeaponDataSO> allWeaponDataSOList;
