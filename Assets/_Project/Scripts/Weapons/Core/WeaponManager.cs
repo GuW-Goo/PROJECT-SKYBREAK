@@ -85,6 +85,8 @@ public class WeaponManager : MonoBehaviour
 
         currentWeaponData = data;
         RefreshWeaponStats();
+
+        runtimeData.SetAcquired(data.Type);
         OnWeaponInfoChanged?.Invoke();
     }
 
@@ -97,6 +99,12 @@ public class WeaponManager : MonoBehaviour
     public int GetWeaponLevel(WeaponType weaponType)
     {
         return runtimeData.GetWeaponLevel(weaponType);
+    }
+
+    // 무기를 장착한 적이 있는지 확인
+    public bool IsWeaponAcquired(WeaponType weaponType)
+    {
+        return runtimeData.IsAcquired(weaponType);
     }
 
     private void Start()
