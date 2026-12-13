@@ -16,7 +16,10 @@ public class PlayerHealth : MonoBehaviour
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
+
+    public event Action<int> OnPlayerHit;
     public event Action OnPlayerDied;
+
 
     private void Awake()
     {
@@ -30,6 +33,7 @@ public class PlayerHealth : MonoBehaviour
         if (isInvincible) return;
 
         currentHealth -= damage;
+        OnPlayerHit?.Invoke(currentHealth);
         Debug.Log($"PlayerHealth.TakeDamage(), currentHealth = {currentHealth}");
 
         if(currentHealth <= 0)

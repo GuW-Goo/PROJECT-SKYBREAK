@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39bd1fa171a046945a21ff01ac428f3d, type: 3}
   m_Name: ProjectileSpeed
   m_EditorClassIdentifier: Assembly-CSharp::StatDataSO
-  statName: "\uD0C4\uB9C9\uC18D\uB3C4"
+  statName: "\uD22C\uC0AC\uCCB4\uC18D\uB3C4"
   description: 
   statType: 3
   increaseValue: 10

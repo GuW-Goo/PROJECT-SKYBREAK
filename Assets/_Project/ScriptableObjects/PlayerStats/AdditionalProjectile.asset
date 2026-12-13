@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39bd1fa171a046945a21ff01ac428f3d, type: 3}
   m_Name: AdditionalProjectile
   m_EditorClassIdentifier: Assembly-CSharp::StatDataSO
-  statName: "\uCD94\uAC00 \uD0C4\uB9C9"
+  statName: "\uCD94\uAC00\uD22C\uC0AC\uCCB4"
   description: "\uC9C1\uC120, \uBC29\uC0AC, \uC720\uB3C4\uD615\uC5D0 \uC801\uC6A9\uB418\uB294
     \uCD94\uAC00 \uD0C4\uB9C9"
   statType: 4
