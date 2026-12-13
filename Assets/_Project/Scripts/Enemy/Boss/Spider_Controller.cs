@@ -6,19 +6,18 @@ using System.Linq;
 using UnityEngine;
 public class Spider_Controller : Spider_Attack_Controller, IDamageable
 {
-    // Animator º¯¼ö ÄÁÆ®·ÑÇÏ±â À§ÇØ ÇÊ¿ä
+    // Animator ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Æ®ï¿½ï¿½ï¿½Ï±ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ê¿ï¿½
     [SerializeField] private Animator animator;
-    // ÃÑ Ã¼·Â
+    // ï¿½ï¿½ Ã¼ï¿½ï¿½
     [SerializeField] private float hp;
 
     [SerializeField] private HitFlash hitFlash;
 
     public event Action OnDied;
-
-    private BoxCollider collider;
+    private BoxCollider boxCollider;
     void Start()
     {
-        collider = GetComponent<BoxCollider>();
+        boxCollider = GetComponent<BoxCollider>();
         hitFlash = GetComponent<HitFlash>();
     }
     public void TakeDamage(int damage)
@@ -31,19 +30,19 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
     private void Die()
     {
         animator.SetBool("IsDead", true);
-        collider.enabled = false;
-        // Spider_Attack_Controller¿Í È£Ãâ °´Ã¼ ³Ñ¹ö°¡ ´Ş¶ó ÄÚ·çÆ¾ÀÌ Á¤ÁöÇÏÁö ¾Ê¾Æ Ãß°¡ÇÑ ÄÚµå
-        // ½ÇÁ¦ Å¸ÀÔÀÌ Spider_Attack_ControllerÀÎ ÄÄÆ÷³ÍÆ®¸¸ Ã£¾Æ¼­ CoroutineÀ» Á¤Áö½ÃÅ°´Â ÄÚµå
+        boxCollider.enabled = false;
+        // Coroutine ë©ˆì¶”ê¸° ìœ„í•´ ë°˜ë“œì‹œ í•„ìš”í•œê²ƒ
+        // ê°ì²´ ì‹¤í–‰ ë²ˆí˜¸ê°€ ë‹¤ë¥´ê¸° ë•Œë¬¸ì— í•´ë‹¹ ê°ì²´ ê°€ì ¸ì™€ì„œ ì •ì§€ì‹œì¼œì•¼í•¨
         Spider_Attack_Controller attack =
         GetComponents<Spider_Attack_Controller>()
         .FirstOrDefault(x => x.GetType() == typeof(Spider_Attack_Controller));
-        // null¿¡·¯ ¹æÁö ÄÚµå
+        // nullë°©ì§€
         if (attack != null)
         {
             attack.StopAttack();
         }
         OnDied?.Invoke();
-
+        
     }
     private void OnTriggerEnter(Collider other)
     {

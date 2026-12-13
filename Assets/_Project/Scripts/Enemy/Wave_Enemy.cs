@@ -5,7 +5,6 @@ public class Wave_Enemy : MonoBehaviour
 {
     // 만들어야 할것1:
     // 마지막 자식 오브젝트 죽었을때 이벤트 발생시키기
-    // 
     public event Action OnWaveClear;
 
     private int childCount;
@@ -15,18 +14,18 @@ public class Wave_Enemy : MonoBehaviour
         childCount = transform.childCount;
     }
     // 자식 오브젝트가 파괴될 때 호출
-    public void OnChildDestroyed()
+    private void OnTransformChildrenChanged()
     {
+        Debug.Log("Wave Enemy Dead");
         childCount--;
-
-        if (childCount <= 0)
+        if (childCount == 0)
         {
             WaveClear();
         }
     }
-
     private void WaveClear()
     {
+        Debug.Log("Wave Clear Active OnWaveClear Event");
         OnWaveClear?.Invoke();
         Destroy(gameObject);
     }
