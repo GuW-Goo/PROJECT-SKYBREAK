@@ -232,6 +232,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8533514456092941953, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5803339121084732886}
+    - targetCorrespondingSourceObject: {fileID: 8533514456092941953, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8962617250833804299}
+    - targetCorrespondingSourceObject: {fileID: 8533514456092941953, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5612182145151958193}
   m_SourcePrefab: {fileID: 100100000, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
 --- !u!1 &2211007419710365832 stripped
 GameObject:
@@ -394,6 +400,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   flashDuration: 0.15
   flashCount: 2
+--- !u!114 &8962617250833804299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2211007419710365832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6e912571b254244bb08f51b313d8979, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_Move_Pattern_4
+  speed: {fileID: 11400000, guid: ba1c766733d6488409e7e460372a78bd, type: 2}
+--- !u!114 &5612182145151958193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2211007419710365832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a9186e745cb24489bd376e60acdf42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy_Move_Pattern_5
+  speed: {fileID: 11400000, guid: ba1c766733d6488409e7e460372a78bd, type: 2}
 --- !u!114 &5403391201810117733 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2467552636998421100, guid: 2216d97797b56544d85f1cefc541070c, type: 3}
