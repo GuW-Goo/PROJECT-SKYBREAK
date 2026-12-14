@@ -30,6 +30,8 @@ public class Spider_Attack_Controller : MonoBehaviour
     // 현재 공격중인지 판단
     private bool isAttacking = false;
 
+    private Coroutine attackCoroutine;
+
     void Start()
     {
         // Components로 상속받은 모든 놈들 불러오기
@@ -48,7 +50,7 @@ public class Spider_Attack_Controller : MonoBehaviour
             pattern.SetController(this);
         }
         // 공격 시작
-        StartCoroutine(attack_Routine());
+        attackCoroutine = StartCoroutine(attack_Routine());
     }
 
     // 3초마다 공격하도록 설정
@@ -61,7 +63,7 @@ public class Spider_Attack_Controller : MonoBehaviour
         }
     }
     // 시간마다 패턴 선택
-    public void Pattern_Select()
+    private void Pattern_Select()
     {
         if (isAttacking)
             return;
@@ -116,7 +118,7 @@ public class Spider_Attack_Controller : MonoBehaviour
     // 죽었을때 공격패턴 정지
     public void StopAttack()
     {
-        StopCoroutine(attack_Routine());
+        StopAllCoroutines();
     }
     public void Attack_Cool_Time()
     {

@@ -26,6 +26,10 @@
 	Prefab/Scripts/Enemy/Shot에 존재하는 cs파일을 선택 Inspector에 배치
 3. Explosion_effect는 Prefabs/Enemy에 존재하는 0_Hit_Effect를 Inspector에 배치 
 
+
+	3. UI 설정
+1. Canvas에 Prefab폴더에 있는 Boss_UI와 Wave_UI를 찾아 배치하고 비활성화 상태로 저장
+2. Boss_Spawner에 비활성화된 두개의 UI배치
 Prefab에만 연결하면 Enemy_Spawner만 Scene에 배치하면 자동으로 실행 됨
 
 ---
