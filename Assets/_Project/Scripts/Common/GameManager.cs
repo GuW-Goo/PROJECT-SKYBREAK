@@ -105,7 +105,7 @@ public class GameManager : MonoBehaviour
 
     }
 
-    private void GameClear()
+    public void GameClear()
     {
         if (CurrentState != GameState.Playing)
             return;
@@ -117,14 +117,9 @@ public class GameManager : MonoBehaviour
 
         RankingRecord record = CreateRankingRecord();
 
-        RankingManager.Instance.AddRecord(record);
+        RankingManager.Instance.PrepareClearRanking(record);
 
         GameSceneManager.Instance.LoadScene(SceneName.Ranking);
-    }
-
-    public void TestGameClear()
-    {
-        GameClear();
     }
 
     private RankingRecord CreateRankingRecord()
@@ -132,7 +127,7 @@ public class GameManager : MonoBehaviour
         RankingRecord record = new RankingRecord();
 
         // 기본 기록 정보
-        record.RecordDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+        record.RecordDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
         record.Score = scoreManager.CurrentScore;
         record.PlayTime = ElapsedTime;
 

@@ -1,13 +1,18 @@
 using UnityEngine;
 using System.IO;
+using System.Collections.Generic;
 
 public class RankingManager : MonoBehaviour
 {
     public static RankingManager Instance { get; private set; }
+    public RankingRecord MyRecord { get; private set; }
+    public bool ShowMyRecord { get; private set; } = false;
 
     private RankingData rankingData = new RankingData();
 
     private string filePath;
+
+    public IReadOnlyList<RankingRecord> Records => rankingData.Records;
 
     private void Awake()
     {
@@ -35,6 +40,23 @@ public class RankingManager : MonoBehaviour
         SaveRankingData();
     }
 
+    public void PrepareClearRanking(RankingRecord record)
+    {
+        if (record == null)
+            return;
+
+        AddRecord(record);
+
+        MyRecord = record;
+        ShowMyRecord = true;
+    }
+
+    public void PrepareNormalRanking()
+    {
+        MyRecord = null;
+        ShowMyRecord = false;
+    }
+
     private void SaveRankingData()
     {
         string json = JsonUtility.ToJson(rankingData, true);
@@ -60,5 +82,20 @@ public class RankingManager : MonoBehaviour
             rankingData = new RankingData();
 
         Debug.Log("랭킹 데이터 불러오기 완료");
+    }
+
+
+
+
+
+    // 테스트용 코드
+    public void ClearRankingData()
+    {
+        rankingData.Records.Clear();
+
+        MyRecord = null;
+        ShowMyRecord = false;
+
+        SaveRankingData();
     }
 }
