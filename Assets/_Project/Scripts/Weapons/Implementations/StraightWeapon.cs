@@ -4,7 +4,7 @@ public class StraightWeapon : BaseWeapon
 {
     protected override void Fire()
     {
-        int count = runtimeStats.AdditionalProjectiles;
+        int count = weaponStatsData.AdditionalProjectiles;
 
         // 가장 왼쪽의 탄막 위치 계산
         float startOffset = -(count - 1) * weaponData.ProjectileSpacing / 2.0f;

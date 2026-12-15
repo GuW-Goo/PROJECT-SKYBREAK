@@ -9,7 +9,7 @@ public abstract class BaseWeapon : MonoBehaviour
     protected ProjectilePoolManager projectilePool;
     protected int level;
 
-    protected WeaponRuntimeStats runtimeStats;
+    protected WeaponStatsData weaponStatsData;
 
     protected bool IsFireReady => Time.time >= nextFireTime;
 
@@ -25,9 +25,9 @@ public abstract class BaseWeapon : MonoBehaviour
         level = playerLevel;
     }
 
-    public virtual void UpdateStats(WeaponRuntimeStats stats)
+    public virtual void UpdateStats(WeaponStatsData stats)
     {
-        runtimeStats = stats;
+        weaponStatsData = stats;
     }
 
     public virtual void OnFirePressed()
@@ -54,7 +54,7 @@ public abstract class BaseWeapon : MonoBehaviour
 
         Fire();
 
-        nextFireTime = Time.time + Mathf.Max(0.05f, runtimeStats.FireInterval);
+        nextFireTime = Time.time + Mathf.Max(0.05f, weaponStatsData.FireInterval);
     }
 
     public void SetLevel(int weaponLevel)
@@ -71,8 +71,8 @@ public abstract class BaseWeapon : MonoBehaviour
         projectile.transform.rotation = Quaternion.LookRotation(direction);
 
         projectile.Initialize(
-            runtimeStats.AttackPower,
-            runtimeStats.ProjectileSpeed,
+            weaponStatsData.AttackPower,
+            weaponStatsData.ProjectileSpeed,
             weaponData.LifeTime,
             weaponData.HitEffectPrefab
         );
@@ -98,7 +98,7 @@ public abstract class BaseWeapon : MonoBehaviour
 
         chargeProjectile.Initialize(
             damage,
-            runtimeStats.ProjectileSpeed,
+            weaponStatsData.ProjectileSpeed,
             weaponData.LifeTime,
             splashRadius,
             canSplash,
@@ -123,7 +123,7 @@ public abstract class BaseWeapon : MonoBehaviour
 
         homingProjectile.Initialize(
             damage,
-            runtimeStats.ProjectileSpeed,
+            weaponStatsData.ProjectileSpeed,
             weaponData.LifeTime,
             weaponData.HitEffectPrefab,
             detectionRange

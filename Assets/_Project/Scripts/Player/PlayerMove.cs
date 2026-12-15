@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerMove : MonoBehaviour
 {
     [SerializeField] private PlayerDataSO playerData;
-    [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private PlayerStatModifiers playerStats;
     [SerializeField] private Camera mainCamera;
 
     [SerializeField] private float boundaryMargin = 0.5f;

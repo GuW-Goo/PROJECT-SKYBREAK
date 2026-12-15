@@ -15,16 +15,21 @@ public class ButtonSelectionController : MonoBehaviour
         if(Keyboard.current == null) return;
 
         if (Keyboard.current.downArrowKey.wasPressedThisFrame ||
-                Keyboard.current.leftAltKey.wasPressedThisFrame)
+                Keyboard.current.leftArrowKey.wasPressedThisFrame ||
+                Keyboard.current.sKey.wasPressedThisFrame ||
+                Keyboard.current.aKey.wasPressedThisFrame)
         {
             MoveSelection(1);
         }
         else if (Keyboard.current.upArrowKey.wasPressedThisFrame ||
-            Keyboard.current.rightArrowKey.wasPressedThisFrame)
+            Keyboard.current.rightArrowKey.wasPressedThisFrame ||
+            Keyboard.current.wKey.wasPressedThisFrame ||
+            Keyboard.current.dKey.wasPressedThisFrame)
         {
             MoveSelection(-1);
         }
-        else if (Keyboard.current.enterKey.wasPressedThisFrame)
+        else if (Keyboard.current.enterKey.wasPressedThisFrame ||
+            Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             ClickSelectedButton();
         }

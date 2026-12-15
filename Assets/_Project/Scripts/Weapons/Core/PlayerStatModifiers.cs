@@ -14,7 +14,7 @@ public struct StatKey
     }
 }
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStatModifiers : MonoBehaviour
 {
 
     private Dictionary<StatKey, float> playerStats = new Dictionary<StatKey, float>();
