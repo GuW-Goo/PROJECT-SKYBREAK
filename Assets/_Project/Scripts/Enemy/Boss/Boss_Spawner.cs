@@ -29,7 +29,6 @@ public class Boss_Spawner : MonoBehaviour
     void Start()
     {
         bossCount = 0;
-        waveCount = 0;
 
         bossCheck = Boss_Prefab.Count;
 

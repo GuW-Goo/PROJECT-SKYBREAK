@@ -39,4 +39,4 @@ MonoBehaviour:
   detectionRange: 0
   laserWidth: 3
   laserDuration: 0.1
-  piercingLevel: 1
+  piercingLevel: 2
