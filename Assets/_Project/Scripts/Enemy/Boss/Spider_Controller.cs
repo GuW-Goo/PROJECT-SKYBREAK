@@ -41,8 +41,11 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
         {
             attack.StopAttack();
         }
-        OnDied?.Invoke();
         
+        OnDied?.Invoke();
+        //yield return new WaitForSeconds(2);
+        GameManager.Instance.GameClear();
+
     }
     private void OnTriggerEnter(Collider other)
     {

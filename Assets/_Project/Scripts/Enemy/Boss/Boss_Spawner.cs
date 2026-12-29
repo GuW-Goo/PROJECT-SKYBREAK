@@ -100,13 +100,13 @@ public class Boss_Spawner : MonoBehaviour
             return false;
 
         // 리스트의 첫 번째 오브젝트 가져오기
-        GameObject wave = MiniOrWave[0];
+        GameObject wave = MiniOrWave[Random.Range(0,MiniOrWave.Count)];
 
         if (!ActivateObject(wave))
             return false;
 
-        // 활성화 성공 후 리스트에서 제거
-        MiniOrWave.RemoveAt(0);
+        //// 활성화 성공 후 리스트에서 제거
+        //MiniOrWave.RemoveAt(0);
 
         Debug.Log($"Wave Spawn : {wave.name}");
 

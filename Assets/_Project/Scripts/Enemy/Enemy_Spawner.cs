@@ -62,7 +62,7 @@ public class Enemy_Spawner : MonoBehaviour
         upgrade = 1;
 
         // 5초당 한번 생성
-        spawn_Count = 5f;
+        spawn_Count = 3f;
 
         // 적 프리팹이 존재하는지 확인
         if (enemy_List.Count > 0 && enemy_List[0] != null)
