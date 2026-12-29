@@ -1,4 +1,4 @@
-public struct WeaponRuntimeStats
+public struct WeaponStatsData
 {
     // 공통 능력치
     public int AttackPower;

@@ -38,7 +38,7 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerBomb playerBomb;
     [SerializeField] private WeaponManager weaponManager;
-    [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private PlayerStatModifiers playerStats;
 
     [Header("Stat Data")]
     [SerializeField] private StatDataSO[] commonStatData;

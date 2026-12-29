@@ -10,7 +10,7 @@ public class WeaponChoiceManager : MonoBehaviour
 
     [Header("Player")]
     [SerializeField] PlayerCollision playerCollision;
-    [SerializeField] PlayerStats playerStats;
+    [SerializeField] PlayerStatModifiers playerStats;
 
     [Header("All SO list")]
     [SerializeField] List<WeaponDataSO> allWeaponDataSOList;
@@ -130,11 +130,25 @@ public class WeaponChoiceManager : MonoBehaviour
 
             if (weaponManager.CurrentWeaponType == choice.WeaponData.Type)
             {
-                levelText = $"lv.{currentLevel} ¡æ lv.{currentLevel + 1}";
+                if (currentLevel >= weaponManager.MaxWeaponLevel)
+                {
+                    levelText = $"lv.{currentLevel} (MAX)";
+                }
+                else
+                {
+                    levelText = $"lv.{currentLevel} ¡æ lv.{currentLevel + 1}";
+                }
             }
             else
             {
-                levelText = $"lv.{currentLevel}";
+                if (currentLevel >= weaponManager.MaxWeaponLevel)
+                {
+                    levelText = $"lv.{currentLevel} (MAX)";
+                }
+                else
+                {
+                    levelText = $"lv.{currentLevel}";
+                }
             }
 
             choiceUIs[i].SetChoiceUI(

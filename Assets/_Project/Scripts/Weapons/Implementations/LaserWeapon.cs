@@ -33,7 +33,7 @@ public class LaserWeapon : BaseWeapon
 
         // 상자 크기의 절반
         Vector3 halfExtents = new Vector3(
-            runtimeStats.LaserWidth * 0.5f,
+            weaponStatsData.LaserWidth * 0.5f,
             laserHeight * 0.5f,
             halfRange
         );
@@ -85,7 +85,7 @@ public class LaserWeapon : BaseWeapon
 
         if(closestTarget != null)
         {
-            closestTarget.TakeDamage(runtimeStats.AttackPower);
+            closestTarget.TakeDamage(weaponStatsData.AttackPower);
 
             Vector3 endPosition = 
                 new Vector3(firePoint.position.x, 0f, closestTransform.position.z);
@@ -125,7 +125,7 @@ public class LaserWeapon : BaseWeapon
             if (!hitTargets.Add(target))
                 continue;
 
-            target.TakeDamage(runtimeStats.AttackPower);
+            target.TakeDamage(weaponStatsData.AttackPower);
             Instantiate(
                 weaponData.HitEffectPrefab,
                 collider.transform.position,
@@ -141,8 +141,8 @@ public class LaserWeapon : BaseWeapon
     {
         laserLine.SetPosition(0, startPosition);
         laserLine.SetPosition(1, endPosition);
-        laserLine.startWidth = runtimeStats.LaserWidth;
-        laserLine.endWidth = runtimeStats.LaserWidth;
+        laserLine.startWidth = weaponStatsData.LaserWidth;
+        laserLine.endWidth = weaponStatsData.LaserWidth;
 
         StartCoroutine(LaserDuration());
     }
