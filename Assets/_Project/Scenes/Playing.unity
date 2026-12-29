@@ -3165,6 +3165,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2003303578411621350, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
+      propertyPath: maxScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2003303578411621350, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
+      propertyPath: minScale
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 2718895407266359531, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: mainCamera
       value: 
@@ -3203,7 +3211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchDutation
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchCurve.m_Curve.Array.size
@@ -3211,11 +3219,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchCurve.m_Curve.Array.data[1].time
-      value: 0.386998
+      value: 0.36616772
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchCurve.m_Curve.Array.data[2].time
-      value: 0.5500757
+      value: 0.65424746
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchCurve.m_Curve.Array.data[3].time
@@ -3227,11 +3235,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchCurve.m_Curve.Array.data[1].value
-      value: 0.81053984
+      value: 0.72949296
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchCurve.m_Curve.Array.data[2].value
-      value: 0.9594637
+      value: 0.9451586
       objectReference: {fileID: 0}
     - target: {fileID: 8687888613427279637, guid: abc752cf9fd9eea41ac99ca347c3adbf, type: 3}
       propertyPath: launchCurve.m_Curve.Array.data[3].value
