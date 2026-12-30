@@ -13,6 +13,17 @@ public class Wave_Enemy : MonoBehaviour
     {
         childCount = transform.childCount;
     }
+
+    public void SetWaveHP(float hp)
+    {
+        Spider_Controller[] enemies =
+            GetComponentsInChildren<Spider_Controller>(true);
+
+        foreach (Spider_Controller enemy in enemies)
+        {
+            enemy.SetHP(hp);
+        }
+    }
     // 자식 오브젝트가 파괴될 때 호출
     private void OnTransformChildrenChanged()
     {

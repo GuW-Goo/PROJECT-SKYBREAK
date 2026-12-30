@@ -29,11 +29,11 @@ public class Boss_Spawner : MonoBehaviour
 
     private GameObject currentEncounter;
 
-
-    // ==============================
-    // [Added] 현재 전투 상태
-    // ==============================
-
+    // Wave 생성 카운트 - HP를 증가시키기 위한 변수 
+    private int waveSpawnCount = 0;
+    // 기본 Wave_Enemy 체력
+    private float waveBaseHP = 100f;
+    private float waveHPIncrease = 200f;
     public bool IsEncounterActive =>
         currentEncounter != null && currentEncounter.activeSelf;
 
@@ -99,16 +99,38 @@ public class Boss_Spawner : MonoBehaviour
         if (!CanSpawnWave)
             return false;
 
-        // 리스트의 첫 번째 오브젝트 가져오기
-        GameObject wave = MiniOrWave[Random.Range(0,MiniOrWave.Count)];
+        if (MiniOrWave.Count == 0)
+            return false;
 
+        // 랜덤 패턴 선택
+        GameObject wave = MiniOrWave[Random.Range(0, MiniOrWave.Count)];
+
+        // HP 계산
+        float currentHP = waveBaseHP + (waveSpawnCount * waveHPIncrease);
+
+        // 하위 Wave_Enemy 검색
+        Wave_Enemy[] waveEnemies =
+            wave.GetComponentsInChildren<Wave_Enemy>(true);
+
+        if (waveEnemies.Length == 0)
+        {
+            Debug.LogError($"{wave.name} : Wave_Enemy를 찾을 수 없습니다.");
+            return false;
+        }
+
+        // 각 Wave_Enemy의 자식 적들에게 HP 적용
+        foreach (Wave_Enemy enemy in waveEnemies)
+        {
+            enemy.SetWaveHP(currentHP);
+        }
+
+        // Wave 활성화
         if (!ActivateObject(wave))
             return false;
 
-        //// 활성화 성공 후 리스트에서 제거
-        //MiniOrWave.RemoveAt(0);
+        waveSpawnCount++;
 
-        Debug.Log($"Wave Spawn : {wave.name}");
+        Debug.Log($"Wave Spawn : {wave.name} / HP : {currentHP}");
 
         return true;
     }

@@ -12,7 +12,7 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
     [SerializeField] private float hp;
 
     [SerializeField] private HitFlash hitFlash;
-
+    [SerializeField] private bool isBoss;
     public event Action OnDied;
     private BoxCollider boxCollider;
     void Start()
@@ -20,6 +20,7 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
         boxCollider = GetComponent<BoxCollider>();
         hitFlash = GetComponent<HitFlash>();
     }
+    
     public void TakeDamage(int damage)
     {
         hp -= damage;
@@ -44,8 +45,13 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
         
         OnDied?.Invoke();
         //yield return new WaitForSeconds(2);
-        GameManager.Instance.GameClear();
+        if (isBoss) 
+            GameManager.Instance.GameClear();
 
+    }
+    public void SetHP(float value)
+    {
+        hp = value;
     }
     private void OnTriggerEnter(Collider other)
     {
