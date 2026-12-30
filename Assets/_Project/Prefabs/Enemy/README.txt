@@ -32,6 +32,12 @@
 2. Boss_Spawner에 비활성화된 두개의 UI배치
 Prefab에만 연결하면 Enemy_Spawner만 Scene에 배치하면 자동으로 실행 됨
 
+	4. Boss 설정
+1. Boss_Spawner를 배치하고 Enemy_Spawner의 인스펙터에 Boss_Spawner칸에 할당
+2. 보스와 웨이브 적들의 출현 시간과 워닝텍스트 출현시간을 설정시킨다
+3. 빈 UI Canvas를 만들고 Project/UI에 존재하는 Boss_Ui, Wave_Ui를 배치해서 하위 오브젝트에 배치하고 Boss_Spawner에 Warning_Text에 배치
+4. Boss_Spwaner 하위 오브젝트나 Wave_Pattern에 존재하는 Spider_Controller에 HP를 조절
+
 ---
 
 ## [3. 적 패턴]
