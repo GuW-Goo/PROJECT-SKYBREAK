@@ -1,6 +1,9 @@
 
 using System.Collections.Generic;
 using UnityEngine;
+using System;
+using System.Collections;
+
 
 public class Boss_Spawner : MonoBehaviour
 {
@@ -34,6 +37,10 @@ public class Boss_Spawner : MonoBehaviour
     // 기본 Wave_Enemy 체력
     private float waveBaseHP = 100f;
     private float waveHPIncrease = 200f;
+    // 각각 죽었을때 발생하는 이벤트
+    public event Action OnBossDied;
+
+
     public bool IsEncounterActive =>
         currentEncounter != null && currentEncounter.activeSelf;
 
@@ -65,7 +72,10 @@ public class Boss_Spawner : MonoBehaviour
     // ==============================
     // [Added] 보스 등장
     // ==============================
-
+    private void HandleBossDied()
+    {
+        OnBossDied?.Invoke();
+    }
     public bool SpawnBoss()
     {
         if (IsEncounterActive)
@@ -75,6 +85,14 @@ public class Boss_Spawner : MonoBehaviour
             return false;
 
         GameObject boss = Boss_Prefab[bossCount];
+
+        // [Added] 보스 사망 이벤트 구독
+        Spider_Controller controller = boss.GetComponent<Spider_Controller>();
+
+        if (controller != null)
+        {
+            controller.OnDied += HandleBossDied;
+        }
 
         if (!ActivateObject(boss))
             return false;
@@ -103,7 +121,7 @@ public class Boss_Spawner : MonoBehaviour
             return false;
 
         // 랜덤 패턴 선택
-        GameObject wave = MiniOrWave[Random.Range(0, MiniOrWave.Count)];
+        GameObject wave = MiniOrWave[UnityEngine.Random.Range(0, MiniOrWave.Count)];
 
         // HP 계산
         float currentHP = waveBaseHP + (waveSpawnCount * waveHPIncrease);

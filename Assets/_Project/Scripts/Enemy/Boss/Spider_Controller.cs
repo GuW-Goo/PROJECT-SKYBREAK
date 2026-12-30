@@ -45,8 +45,8 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
         
         OnDied?.Invoke();
         //yield return new WaitForSeconds(2);
-        if (isBoss) 
-            GameManager.Instance.GameClear();
+        //if (isBoss) 
+        //    GameManager.Instance.GameClear();
 
     }
     public void SetHP(float value)
