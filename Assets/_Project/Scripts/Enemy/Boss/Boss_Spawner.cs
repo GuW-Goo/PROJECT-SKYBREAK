@@ -39,6 +39,7 @@ public class Boss_Spawner : MonoBehaviour
     private float waveHPIncrease = 200f;
     // 각각 죽었을때 발생하는 이벤트
     public event Action OnBossDied;
+    public event Action<Vector3> OnWaveClear;
 
 
     public bool IsEncounterActive =>
@@ -76,6 +77,11 @@ public class Boss_Spawner : MonoBehaviour
     {
         OnBossDied?.Invoke();
     }
+    private void HandleWaveClear(Vector3 position)
+    {
+        OnWaveClear?.Invoke(position);
+    }
+
     public bool SpawnBoss()
     {
         if (IsEncounterActive)
@@ -139,6 +145,7 @@ public class Boss_Spawner : MonoBehaviour
         // 각 Wave_Enemy의 자식 적들에게 HP 적용
         foreach (Wave_Enemy enemy in waveEnemies)
         {
+            enemy.OnWaveClear += HandleWaveClear;
             enemy.SetWaveHP(currentHP);
         }
 
@@ -147,6 +154,8 @@ public class Boss_Spawner : MonoBehaviour
             return false;
 
         waveSpawnCount++;
+
+
 
         Debug.Log($"Wave Spawn : {wave.name} / HP : {currentHP}");
 

@@ -5,13 +5,21 @@ public class Wave_Enemy : MonoBehaviour
 {
     // 만들어야 할것1:
     // 마지막 자식 오브젝트 죽었을때 이벤트 발생시키기
-    public event Action OnWaveClear;
+    public event Action<Vector3> OnWaveClear;
 
-    private int childCount;
+    private int remainingEnemyCount;
 
     private void Start()
     {
-        childCount = transform.childCount;
+        Spider_Controller[] enemies =
+            GetComponentsInChildren<Spider_Controller>(true);
+
+        remainingEnemyCount = enemies.Length;
+
+        foreach (Spider_Controller enemy in enemies)
+        {
+            enemy.OnDied += () => HandleEnemyDied(enemy);
+        }
     }
 
     public void SetWaveHP(float hp)
@@ -25,19 +33,21 @@ public class Wave_Enemy : MonoBehaviour
         }
     }
     // 자식 오브젝트가 파괴될 때 호출
-    private void OnTransformChildrenChanged()
+    private void HandleEnemyDied(Spider_Controller enemy)
     {
-        Debug.Log("Wave Enemy Dead");
-        childCount--;
-        if (childCount == 0)
+        remainingEnemyCount--;
+
+        if (remainingEnemyCount <= 0)
         {
-            WaveClear();
+            WaveClear(enemy.transform.position);
         }
     }
-    private void WaveClear()
+    private void WaveClear(Vector3 position)
     {
-        Debug.Log("Wave Clear Active OnWaveClear Event");
-        OnWaveClear?.Invoke();
+        Debug.Log("Wave Clear");
+
+        OnWaveClear?.Invoke(position);
+
         Destroy(gameObject);
     }
 }
