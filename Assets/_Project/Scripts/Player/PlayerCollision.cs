@@ -16,21 +16,21 @@ public class PlayerCollision : MonoBehaviour
         weaponManager = GetComponentInChildren<WeaponManager>();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
-        if(collision.gameObject.CompareTag("Enemy") 
+        if (collision.gameObject.CompareTag("Enemy")
             || collision.gameObject.CompareTag("Enemy_Bullet"))
         {
             playerHealth.TakeDamage(1);
         }
-        else if(collision.gameObject.CompareTag("BombItem"))
-        {
-            playerBomb.TakeBomb();
-            Destroy(collision.gameObject);
-        }
-        else if(collision.gameObject.CompareTag("WeaponItem"))
+        else if (collision.gameObject.CompareTag("WeaponItem"))
         {
             OnWeaponItemCollected.Invoke();
+            Destroy(collision.gameObject);
+        }
+        else if (collision.gameObject.CompareTag("BombItem"))
+        {
+            playerBomb.TakeBomb();
             Destroy(collision.gameObject);
         }
     }
