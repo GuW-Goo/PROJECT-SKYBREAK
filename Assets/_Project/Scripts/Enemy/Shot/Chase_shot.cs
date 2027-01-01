@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Chase_shot : MonoBehaviour
+public class Chase_shot : MonoBehaviour, IReturnable
 {
     [SerializeField] private Enemy_Move_Speed moveSpeed;//탄속
     [SerializeField] private GameObject explosion_effect;//폭발이펙트
@@ -22,6 +22,7 @@ public class Chase_shot : MonoBehaviour
         if (playerTransform != null)
         {
             transform.position += direction * moveSpeed.move_Speed * 2 * Time.deltaTime;
+            transform.rotation = Quaternion.LookRotation(-direction);
         }
     }
     //플레이어 위치로 발사하기위해 플레이어 위치 찾기
@@ -51,7 +52,7 @@ public class Chase_shot : MonoBehaviour
         //오브젝트 삭제
         Destroy(gameObject);
     }
-    private void OnBecameInvisible()
+    public void Return()
     {
         Destroy(gameObject);
     }

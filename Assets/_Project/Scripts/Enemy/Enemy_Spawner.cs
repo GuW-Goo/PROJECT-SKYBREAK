@@ -188,6 +188,7 @@ public class Enemy_Spawner : MonoBehaviour
         }
     }
     // 보스 or 웨이브 생성
+    // 너무 많이 찍힘
     private IEnumerator EncounterRoutine()
     {
         while (true)
@@ -201,12 +202,8 @@ public class Enemy_Spawner : MonoBehaviour
             }
 
             // 현재 보스 또는 웨이브가 진행 중이면 대기
-            if (bossSpawner.IsEncounterActive)
-            {
-                Debug.Log("현재 진행중");
-                yield return null;
-                continue;
-            }
+            yield return new WaitUntil(() =>
+            !bossSpawner.IsEncounterActive);
 
             // 보스 등장 조건
             bool canSpawnBoss =
@@ -246,14 +243,11 @@ public class Enemy_Spawner : MonoBehaviour
                 if (!bossSpawner.IsEncounterActive &&
                     bossSpawner.SpawnWave())
                 {
-                    nextWaveTime = Time.deltaTime + waveSpawnTime;
+                    nextWaveTime = Time.time + waveSpawnTime;
                 }
 
 
             }
-
-            
-
             yield return null;
         }
     }
