@@ -15,6 +15,8 @@ public class Spider_Controller : Spider_Attack_Controller, IDamageable
     [SerializeField] private bool isBoss;
     public event Action OnDied;
     private BoxCollider boxCollider;
+
+    
     void Start()
     {
         boxCollider = GetComponent<BoxCollider>();

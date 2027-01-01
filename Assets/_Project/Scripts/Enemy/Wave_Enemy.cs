@@ -8,9 +8,10 @@ public class Wave_Enemy : MonoBehaviour
     public event Action<Vector3> OnWaveClear;
 
     private int remainingEnemyCount;
-
+    bool isClear = false;
     private void Start()
     {
+        
         Spider_Controller[] enemies =
             GetComponentsInChildren<Spider_Controller>(true);
 
@@ -24,6 +25,7 @@ public class Wave_Enemy : MonoBehaviour
 
     public void SetWaveHP(float hp)
     {
+        isClear = false;
         Spider_Controller[] enemies =
             GetComponentsInChildren<Spider_Controller>(true);
 
@@ -37,7 +39,7 @@ public class Wave_Enemy : MonoBehaviour
     {
         remainingEnemyCount--;
 
-        if (remainingEnemyCount <= 0)
+        if (remainingEnemyCount == 0)
         {
             WaveClear(enemy.transform.position);
         }
@@ -45,9 +47,9 @@ public class Wave_Enemy : MonoBehaviour
     private void WaveClear(Vector3 position)
     {
         Debug.Log("Wave Clear");
-
-        OnWaveClear?.Invoke(position);
-
+        if(isClear==false)
+            OnWaveClear?.Invoke(position);
+        isClear = true;
         Destroy(gameObject);
     }
 }
