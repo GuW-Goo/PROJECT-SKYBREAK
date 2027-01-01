@@ -1465,7 +1465,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &818938192
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5021,6 +5021,10 @@ PrefabInstance:
       propertyPath: 'warningText.Array.data[1]'
       value: 
       objectReference: {fileID: 1253933847}
+    - target: {fileID: 8356956104412392135, guid: 4924a6841e6f9f940a138a5594656fcb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5458514380187783033, guid: 4924a6841e6f9f940a138a5594656fcb, type: 3}
@@ -5685,11 +5689,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1753296918470725141, guid: dd4ae8e0912825e43a62099f9c54dd2f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -95
       objectReference: {fileID: 0}
     - target: {fileID: 1753296918470725141, guid: dd4ae8e0912825e43a62099f9c54dd2f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -15
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 1753296918470725141, guid: dd4ae8e0912825e43a62099f9c54dd2f, type: 3}
       propertyPath: m_LocalRotation.w
