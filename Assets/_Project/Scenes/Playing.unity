@@ -4303,11 +4303,11 @@ PrefabInstance:
       objectReference: {fileID: 1237751706}
     - target: {fileID: 4694021038315528588, guid: 3191cb01cf94f6d418735def00af3b57, type: 3}
       propertyPath: bossSpawnTime
-      value: 600
+      value: 1000000
       objectReference: {fileID: 0}
     - target: {fileID: 4694021038315528588, guid: 3191cb01cf94f6d418735def00af3b57, type: 3}
       propertyPath: waveSpawnTime
-      value: 10
+      value: 10000000
       objectReference: {fileID: 0}
     - target: {fileID: 5690623771251303240, guid: 3191cb01cf94f6d418735def00af3b57, type: 3}
       propertyPath: m_Name

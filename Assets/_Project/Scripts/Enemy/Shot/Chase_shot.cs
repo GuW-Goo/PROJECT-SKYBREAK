@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Chase_shot : MonoBehaviour
+public class Chase_shot : MonoBehaviour, IReturnable
 {
     [SerializeField] private Enemy_Move_Speed moveSpeed;//≈∫º”
     [SerializeField] private GameObject explosion_effect;//∆¯πﬂ¿Ã∆Â∆Æ
@@ -51,7 +51,7 @@ public class Chase_shot : MonoBehaviour
         //ø¿∫Í¡ß∆Æ ªË¡¶
         Destroy(gameObject);
     }
-    private void OnBecameInvisible()
+    public void Return()
     {
         Destroy(gameObject);
     }

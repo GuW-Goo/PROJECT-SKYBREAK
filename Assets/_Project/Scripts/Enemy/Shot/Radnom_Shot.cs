@@ -2,7 +2,7 @@ using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 
-public class Random_Shot : MonoBehaviour
+public class Random_Shot : MonoBehaviour, IReturnable
 {
     [SerializeField] private Enemy_Move_Speed moveSpeed;//≈∫º”
     [SerializeField] private GameObject explosion_effect;//∆¯πﬂ¿Ã∆Â∆Æ
@@ -21,7 +21,7 @@ public class Random_Shot : MonoBehaviour
         //ø¿∫Í¡ß∆Æ ªË¡¶
         Destroy(gameObject);
     }
-    private void OnBecameInvisible()
+    public void Return()
     {
         Destroy(gameObject);
     }
