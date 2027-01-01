@@ -14,6 +14,6 @@ public class Enemy_Shot : MonoBehaviour
     //투사체 발사
     public void fire()
     {
-        Instantiate(bullet, new Vector3(shoter.transform.position.x, shoter.transform.position.y,shoter.transform.position.z),Quaternion.identity);
+        EnemyBulletPoolManager.Instance.Get(bullet, shoter.transform.position, shoter.transform.rotation);
     }
 }

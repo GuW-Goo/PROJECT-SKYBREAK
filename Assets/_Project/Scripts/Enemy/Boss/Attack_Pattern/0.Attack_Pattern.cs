@@ -10,4 +10,9 @@ public abstract class Attack_Pattern : MonoBehaviour
     {
         controller = value;
     }
+
+    protected GameObject SpawnBullet(int bulletIndex, Vector3 position, Quaternion rotation)
+    {
+        return EnemyBulletPoolManager.Instance.Get(controller.GetBullet(bulletIndex), position, rotation);
+    }
 }

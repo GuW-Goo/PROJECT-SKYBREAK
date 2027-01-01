@@ -10,7 +10,7 @@ public class Chase_shot : MonoBehaviour, IReturnable
     private Vector3 playerTransform;//플레이어 위치 추적하기위한 변속
     private Vector3 direction;//날아가는 방향
 
-    void Start()
+    void OnEnable()
     {
         findPlayer();
     }
@@ -50,10 +50,10 @@ public class Chase_shot : MonoBehaviour, IReturnable
         //폭발 이펙트 생성(이펙트는 종료되면 자동삭제됨)
         Instantiate(explosion_effect, new Vector3(transform.position.x, transform.position.y, transform.position.z), Quaternion.identity);
         //오브젝트 삭제
-        Destroy(gameObject);
+        Return();
     }
     public void Return()
     {
-        Destroy(gameObject);
+        EnemyBulletPoolManager.Instance.Return(gameObject);
     }
 }

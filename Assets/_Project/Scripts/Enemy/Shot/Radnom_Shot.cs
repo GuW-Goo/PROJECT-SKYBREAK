@@ -11,18 +11,22 @@ public class Random_Shot : MonoBehaviour, IReturnable
     private void Start()
     {
         Rigidbody = GetComponent<Rigidbody>();
-        Rigidbody.AddForce(new Vector3(Random.Range(-42, 42) * moveSpeed.move_Speed *2 , 0, -moveSpeed.move_Speed *2* 100));
     }
-   
+
+    private void OnEnable()
+    {
+        Rigidbody.AddForce(new Vector3(Random.Range(-42, 42) * moveSpeed.move_Speed * 2, 0, -moveSpeed.move_Speed * 2 * 100));
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         //폭발 이펙트 생성(이펙트는 종료되면 자동삭제됨)
         Instantiate(explosion_effect, new Vector3(transform.position.x, transform.position.y, transform.position.z), Quaternion.identity);
         //오브젝트 삭제
-        Destroy(gameObject);
+        Return();
     }
     public void Return()
     {
-        Destroy(gameObject);
+        EnemyBulletPoolManager.Instance.Return(gameObject);
     }
 }

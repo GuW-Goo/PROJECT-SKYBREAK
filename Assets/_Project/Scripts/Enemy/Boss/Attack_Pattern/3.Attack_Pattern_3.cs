@@ -13,8 +13,8 @@ public class Attack_Pattern_3 : Attack_Pattern
     {
         for (int i = 0; i <= 2; i++)
         {
-            Instantiate(controller.GetBullet(2), controller.GetBShoter(0).position, Quaternion.identity);
-            Instantiate(controller.GetBullet(2), controller.GetBShoter(1).position, Quaternion.identity);
+            SpawnBullet(2, controller.GetBShoter(0).position, Quaternion.identity);
+            SpawnBullet(2, controller.GetBShoter(1).position, Quaternion.identity);
             yield return new WaitForSeconds(0.2f);
         }
         StopCoroutine(Attack_Routine());
