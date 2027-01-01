@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: 49277aa973cd6cd4c992234c92ce6336
   - enabled: 1
-    path: Assets/_Project/Scenes/Playing.unity
+    path: Assets/_Project/Scenes/Playing_Test.unity
     guid: 9e50036ac784fee4db44345004824b94
   - enabled: 1
     path: Assets/_Project/Scenes/GameOver.unity

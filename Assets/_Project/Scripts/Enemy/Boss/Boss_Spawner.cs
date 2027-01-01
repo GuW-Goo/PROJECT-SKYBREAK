@@ -127,11 +127,15 @@ public class Boss_Spawner : MonoBehaviour
             return false;
 
         // 랜덤 패턴 선택
-        GameObject wave = MiniOrWave[UnityEngine.Random.Range(0, MiniOrWave.Count)];
+        GameObject wavePrefab =
+            MiniOrWave[UnityEngine.Random.Range(0, MiniOrWave.Count)];
 
         // HP 계산
         float currentHP = waveBaseHP + (waveSpawnCount * waveHPIncrease);
 
+        // Wave 생성
+        GameObject wave = Instantiate(wavePrefab);
+        wave.SetActive(true);
         // 하위 Wave_Enemy 검색
         Wave_Enemy[] waveEnemies =
             wave.GetComponentsInChildren<Wave_Enemy>(true);
@@ -139,23 +143,19 @@ public class Boss_Spawner : MonoBehaviour
         if (waveEnemies.Length == 0)
         {
             Debug.LogError($"{wave.name} : Wave_Enemy를 찾을 수 없습니다.");
+
+            Destroy(wave);
             return false;
         }
 
-        // 각 Wave_Enemy의 자식 적들에게 HP 적용
+        // 각 Wave_Enemy에 HP 및 이벤트 적용
         foreach (Wave_Enemy enemy in waveEnemies)
         {
             enemy.OnWaveClear += HandleWaveClear;
             enemy.SetWaveHP(currentHP);
         }
 
-        // Wave 활성화
-        if (!ActivateObject(wave))
-            return false;
-
         waveSpawnCount++;
-
-
 
         Debug.Log($"Wave Spawn : {wave.name} / HP : {currentHP}");
 

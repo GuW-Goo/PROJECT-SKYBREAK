@@ -7,7 +7,7 @@ public class Enemy_Move_Pattern_5 : MonoBehaviour
 
     private void Start()
     {
-        transform.position = new Vector3(-80, 0, Random.Range(105, 70));
+        transform.position = new Vector3(-110, 0, Random.Range(80, 130));
         transform.rotation = Quaternion.Euler(0, -90, 0);
     }
     //추가 할것

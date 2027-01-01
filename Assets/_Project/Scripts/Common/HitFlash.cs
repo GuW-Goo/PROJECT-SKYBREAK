@@ -108,11 +108,9 @@ public class HitFlash : MonoBehaviour, IHitFlashReceiver
     // 피격 효과 실행
     public void PlayHitFlash()
     {
+        // 이미 실행 중이면 무시
         if (flashCoroutine != null)
-        {
-            StopCoroutine(flashCoroutine);
-            RestoreColor();
-        }
+            return;
 
         flashCoroutine = StartCoroutine(HitFlashRoutine());
     }
