@@ -6,6 +6,8 @@ public class ScoreManager : MonoBehaviour
     [Header("Score Setting")]
     [SerializeField] private Enemy_Spawner spawner;
     [SerializeField] private int scorePerEnemy = 100;
+    [SerializeField] private int scorePerWave = 1000;
+    [SerializeField] private int scorePerBoss = 3000;
 
     private int currentScore;
 
@@ -15,17 +17,36 @@ public class ScoreManager : MonoBehaviour
 
     private void OnEnable()
     {
-        spawner.OnEnemyDied += AddScore;
+        spawner.OnEnemyDied += HandleEnemyDied;
+        spawner.OnWaveClear += HandleWaveClear;
+        spawner.OnBossDied += HandleBossClear;
     }
 
     private void OnDisable()
     {
-        spawner.OnEnemyDied -= AddScore;
+        spawner.OnEnemyDied -= HandleEnemyDied;
+        spawner.OnWaveClear -= HandleWaveClear;
+        spawner.OnBossDied -= HandleBossClear;
     }
 
-    private void AddScore()
+    private void HandleEnemyDied()
     {
-        currentScore += scorePerEnemy;
+        AddScore(scorePerEnemy);
+    }
+
+    private void HandleWaveClear(Vector3 position)
+    {
+        AddScore(scorePerWave);
+    }
+
+    private void HandleBossClear()
+    {
+        AddScore(scorePerBoss);
+    }
+
+    private void AddScore(int Score)
+    {
+        currentScore += Score;
         OnScoreChanged?.Invoke(currentScore);
     }
 }

@@ -29,7 +29,7 @@ public class ChargeVisualController : MonoBehaviour
         visualRenderers = chargeVisual.GetComponentsInChildren<Renderer>();
 
         chargeVisual.transform.localPosition = Vector3.zero;
-        chargeVisual.transform.localRotation = Quaternion.identity;
+        chargeVisual.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
         chargeVisual.transform.localScale = Vector3.one * minScale;
 
         isFullyCharged = false;

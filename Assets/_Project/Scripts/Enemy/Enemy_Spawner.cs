@@ -24,10 +24,12 @@ public class Enemy_Spawner : MonoBehaviour
 
 
     // ==============================
-    // [Original] 적 사망 이벤트
+    // [Original] 이벤트들
     // ==============================
 
     public event Action OnEnemyDied;
+    public event Action OnBossDied;
+    public event Action<Vector3> OnWaveClear;
 
 
     // ==============================
@@ -86,6 +88,9 @@ public class Enemy_Spawner : MonoBehaviour
         nextBossTime = Time.time + bossSpawnTime;
         nextWaveTime = Time.time + waveSpawnTime;
 
+        bossSpawner.OnBossDied += HandleBossDied;
+        bossSpawner.OnWaveClear += HandleWaveClear;
+
         // 패턴 증가 코루틴
         StartCoroutine(PatternUpgrade());
 
@@ -126,11 +131,23 @@ public class Enemy_Spawner : MonoBehaviour
             SpawnEnemy();
         }
     }
+
     // 사망 이벤트 구독
     private void HandleEnemyDied()
     {
         OnEnemyDied?.Invoke();
     }
+
+    private void HandleBossDied()
+    {
+        OnBossDied?.Invoke();
+    }
+
+    private void HandleWaveClear(Vector3 position)
+    {
+        OnWaveClear?.Invoke(position);
+    }
+
     // 일반 적 생성
     private void SpawnEnemy()
     {
@@ -231,7 +248,11 @@ public class Enemy_Spawner : MonoBehaviour
                 {
                     nextWaveTime = Time.deltaTime + waveSpawnTime;
                 }
+
+
             }
+
+            
 
             yield return null;
         }

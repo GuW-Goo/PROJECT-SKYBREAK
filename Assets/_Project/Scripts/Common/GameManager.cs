@@ -12,7 +12,9 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private GameObject pauseCanvas;
-    
+
+    [SerializeField] private Enemy_Spawner enemySpawner;
+
     public GameState CurrentState { get; private set; }
     public float ElapsedTime { get; private set; }
 
@@ -31,7 +33,9 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         playerHealth.OnPlayerDied += GameOver;
+        enemySpawner.OnBossDied += GameClear;
     }
+
     private void OnDestroy()
     {
         if (playerHealth != null)

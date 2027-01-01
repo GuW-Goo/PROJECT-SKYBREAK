@@ -18,7 +18,7 @@ MonoBehaviour:
   attackPower: 5
   fireInterval: 0.5
   lifeTime: 3
-  projectilePrefab: {fileID: 7175682048936650874, guid: 2802a6a90bfec444e84bf05c0bb87de3, type: 3}
+  projectilePrefab: {fileID: 3640619203880460541, guid: a1116147aea882a4dbd490319c7a1f50, type: 3}
   hitEffectPrefab: {fileID: 7621875707464560624, guid: 5c4f291345edfa043b05e4e83a3d0915, type: 3}
   projectileSpeed: 100
   projectileSpacing: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
   - 1.2
   - 1.2
   - 2.5
-  homingTurnSpeed: 0
   detectionRange: 0
   laserWidth: 0
   laserDuration: 0
+  piercingLevel: 0
