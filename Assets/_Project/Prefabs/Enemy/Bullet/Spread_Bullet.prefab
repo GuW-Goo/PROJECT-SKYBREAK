@@ -111,6 +111,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1101522914137428917, guid: 55595983e7246bc4ca4aa984d7c92996, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: effb278466e36474989bd577f63840b1, type: 2}
     - target: {fileID: 3021539937262888644, guid: 55595983e7246bc4ca4aa984d7c92996, type: 3}
       propertyPath: m_Name
       value: Nomal_Bullet (2)
@@ -219,6 +223,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1101522914137428917, guid: 55595983e7246bc4ca4aa984d7c92996, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: effb278466e36474989bd577f63840b1, type: 2}
     - target: {fileID: 1492707254539139244, guid: 55595983e7246bc4ca4aa984d7c92996, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -309,6 +317,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8024705376834188321}
     m_Modifications:
+    - target: {fileID: 1101522914137428917, guid: 55595983e7246bc4ca4aa984d7c92996, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: effb278466e36474989bd577f63840b1, type: 2}
     - target: {fileID: 3021539937262888644, guid: 55595983e7246bc4ca4aa984d7c92996, type: 3}
       propertyPath: m_Name
       value: Nomal_Bullet (1)

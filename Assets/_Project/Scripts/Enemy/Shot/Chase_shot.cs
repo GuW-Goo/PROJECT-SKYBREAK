@@ -22,6 +22,7 @@ public class Chase_shot : MonoBehaviour, IReturnable
         if (playerTransform != null)
         {
             transform.position += direction * moveSpeed.move_Speed * 2 * Time.deltaTime;
+            transform.rotation = Quaternion.LookRotation(-direction);
         }
     }
     //플레이어 위치로 발사하기위해 플레이어 위치 찾기
