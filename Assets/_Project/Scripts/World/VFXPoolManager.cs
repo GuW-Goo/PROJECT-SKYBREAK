@@ -80,7 +80,10 @@ public class VFXPoolManager : MonoBehaviour
         }
 
         vfx.SetActive(false);
+
         vfx.transform.SetParent(vfxContainer);
+        vfx.transform.localPosition = Vector3.zero;
+        vfx.transform.localRotation = Quaternion.identity;
 
         pooledVFX.SetInPool();
         pool.Enqueue(vfx);

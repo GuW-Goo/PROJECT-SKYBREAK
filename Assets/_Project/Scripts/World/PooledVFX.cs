@@ -4,6 +4,7 @@ using UnityEngine;
 public class PooledVFX : MonoBehaviour
 {
     [SerializeField] private ParticleSystem[] particleSystems;
+    [SerializeField] private bool autoReturn = true;
 
     private VFXPoolManager poolManager;
     private GameObject originalPrefab;
@@ -46,7 +47,7 @@ public class PooledVFX : MonoBehaviour
 
     private void Update()
     {
-        if (!isPlaying)
+        if (!isPlaying || !autoReturn)
             return;
 
         foreach(ParticleSystem particle in particleSystems)
@@ -62,5 +63,20 @@ public class PooledVFX : MonoBehaviour
     public void SetInPool()
     {
         IsInPool = true;
+    }
+
+    public void ReturnToPool()
+    {
+        if (IsInPool)
+            return;
+
+        isPlaying = false;
+
+        foreach(ParticleSystem particle in particleSystems)
+        {
+            particle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        poolManager.ReturnVFX(originalPrefab, gameObject);
     }
 }

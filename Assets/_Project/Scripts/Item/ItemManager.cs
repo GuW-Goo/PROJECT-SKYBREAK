@@ -19,6 +19,7 @@ public class ItemManager : MonoBehaviour
 
     private void ItemSpawn(Vector3 position)
     {
-        Instantiate(weaponItem, position, Quaternion.identity);
+        Vector3 spawnPosition = new Vector3(position.x, 0, position.z);
+        Instantiate(weaponItem, spawnPosition, Quaternion.identity);
     }  
 }
